@@ -1,0 +1,7 @@
+
+// Fabric only. The shared sources live in src/main; the Fabric project in fabric/ compiles them.
+
+subprojects {
+    version = rootProject.mod_version
+    group = rootProject.maven_group
+}

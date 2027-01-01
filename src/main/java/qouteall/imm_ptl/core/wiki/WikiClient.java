@@ -1,0 +1,90 @@
+package qouteall.imm_ptl.core.wiki;
+
+import qouteall.imm_ptl.peripheral.wand.PortalWandKeys;
+import com.mojang.blaze3d.platform.InputConstants;
+import net.minecraft.commands.arguments.StringArgument;
+import net.fabricmc.api.EnvType;
+import net.fabricmc.api.Environment;
+import qouteall.q_misc_util.platform.command.ClientCommands;
+import qouteall.q_misc_util.platform.event.ClientCommandRegistrationCallback;
+import qouteall.q_misc_util.platform.event.ClientTickEvents;
+import net.minecraft.client.KeyMapping;
+import net.minecraft.client.Minecraft;
+import net.minecraft.commands.suggestions.SuggestionContext;
+import org.jetbrains.annotations.Nullable;
+import qouteall.imm_ptl.core.IPGlobal;
+import qouteall.q_misc_util.my_util.MyTaskList;
+
+import java.util.List;
+import qouteall.q_misc_util.platform.PlatformClient;
+
+/**
+ * Registers the wiki key binding and the /immptl_wiki client command.
+ */
+@Environment(EnvType.CLIENT)
+public class WikiClient {
+    private static KeyMapping openKey;
+    private static List<String> slugs;
+    
+    public static void init() {
+        openKey = PlatformClient.get().registerKeyMapping(new KeyMapping(
+            "key.imm_ptl.open_wiki", InputConstants.Type.KEYBOARD, 0, PortalWandKeys.CATEGORY
+        ));
+        
+        ClientTickEvents.END_CLIENT_TICK.register(client -> {
+            while (openKey.consumeClick()) {
+                if (client.gui.screen() == null) {
+                    client.gui.setScreen(new WikiScreen(null, null, null));
+                }
+            }
+        });
+        
+        ClientCommandRegistrationCallback.EVENT.register((dispatcher, registryAccess) -> dispatcher.register(
+            ClientCommands.literal("immptl_wiki")
+                .executes(context -> {
+                    open(null);
+                    return 1;
+                })
+                .then(ClientCommands.argument("page", StringArgument.greedyString())
+                    .suggests((context, builder) ->
+                        SuggestionContext.suggest(getSlugs(), builder)
+                    )
+                    .executes(context -> {
+                        open(StringArgument.getString(context, "page"));
+                        return 1;
+                    })
+                )
+        ));
+    }
+    
+    /**
+     * Returns the page slugs for command suggestions.
+     * The index is read on the first call and the result is kept for the session.
+     */
+    private static List<String> getSlugs() {
+        if (slugs == null) {
+            slugs = new WikiLibrary().getSlugs();
+        }
+        return slugs;
+    }
+    
+    /**
+     * Opens the wiki on a later tick because the chat screen closes itself right after running a command.
+     * The target is a page slug with an optional anchor, such as {@code portals#some-heading}.
+     */
+    public static void open(@Nullable String target) {
+        IPGlobal.CLIENT_TASK_LIST.addTask(MyTaskList.oneShotTask(() -> {
+            Minecraft client = Minecraft.getInstance();
+            String slug = target;
+            String anchor = null;
+            if (target != null) {
+                int hash = target.indexOf('#');
+                if (hash >= 0) {
+                    slug = target.substring(0, hash);
+                    anchor = target.substring(hash + 1);
+                }
+            }
+            client.gui.setScreen(new WikiScreen(client.gui.screen(), slug, anchor));
+        }));
+    }
+}

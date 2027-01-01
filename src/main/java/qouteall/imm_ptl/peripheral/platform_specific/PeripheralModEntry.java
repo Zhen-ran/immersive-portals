@@ -1,0 +1,25 @@
+package qouteall.imm_ptl.peripheral.platform_specific;
+
+import net.minecraft.core.Registry;
+import net.minecraft.core.registries.BuiltInRegistries;
+import qouteall.imm_ptl.peripheral.PeripheralModMain;
+
+public class PeripheralModEntry {
+    
+    
+    public static void init() {
+        PeripheralModMain.registerBlocks((id, ele) -> Registry.register(
+            BuiltInRegistries.BLOCK, id, ele
+        ));
+        PeripheralModMain.registerItems((id, ele) -> Registry.register(
+            BuiltInRegistries.ITEM, id, ele
+        ));
+        PeripheralModMain.registerChunkGenerators((id, ele) -> Registry.register(
+            BuiltInRegistries.CHUNK_GENERATOR, id, ele
+        ));
+        PeripheralModMain.registerBiomeSources((id, ele) -> Registry.register(
+            BuiltInRegistries.BIOME_SOURCE, id, ele
+        ));
+        PeripheralModMain.init();
+    }
+}

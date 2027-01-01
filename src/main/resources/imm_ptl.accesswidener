@@ -1,0 +1,65 @@
+accessWidener v2 official
+
+transitive-accessible field net/minecraft/server/MinecraftServer storageSource Lnet/minecraft/world/level/storage/LevelStorageSource$LevelStorageAccess;
+
+transitive-accessible field net/minecraft/world/level/biome/BiomeManager biomeZoomSeed J
+
+transitive-accessible field net/minecraft/util/profiling/ActiveProfiler WARNING_TIME_NANOS J
+transitive-mutable field net/minecraft/util/profiling/ActiveProfiler WARNING_TIME_NANOS J
+
+transitive-accessible class net/minecraft/server/level/ChunkMap$TrackedEntity
+
+
+
+transitive-extendable method net/minecraft/world/entity/Entity getBoundingBox ()Lnet/minecraft/world/phys/AABB;
+
+#transitive-accessible class net/minecraft/client/renderer/LevelRenderer$RenderChunkInfo
+
+#transitive-accessible method net/minecraft/client/renderer/LevelRenderer$RenderChunkInfo <init> (Lnet/minecraft/client/renderer/chunk/ChunkRenderDispatcher$RenderChunk;Lnet/minecraft/core/Direction;I)V
+
+transitive-accessible class net/minecraft/client/renderer/chunk/SectionRenderDispatcher$RenderSection$CompileTask
+
+transitive-extendable class net/minecraft/world/level/levelgen/NoiseBasedChunkGenerator
+
+
+transitive-accessible class net/minecraft/client/gui/screens/worldselection/CreateWorldScreen$MoreTab
+
+transitive-accessible field net/minecraft/client/multiplayer/ClientChunkCache emptyChunk Lnet/minecraft/world/level/chunk/LevelChunk;
+
+transitive-accessible field net/minecraft/client/multiplayer/ClientChunkCache lightEngine Lnet/minecraft/world/level/lighting/LevelLightEngine;
+
+transitive-accessible field net/minecraft/client/multiplayer/ClientChunkCache storage Lnet/minecraft/client/multiplayer/ClientChunkCache$Storage;
+
+transitive-accessible field net/minecraft/client/multiplayer/ClientChunkCache level Lnet/minecraft/client/multiplayer/ClientLevel;
+
+transitive-accessible class net/minecraft/util/datafix/fixes/ItemStackComponentizationFix$ItemStackData
+
+accessible class net/minecraft/client/renderer/CloudRenderer$RelativeCameraPos
+
+transitive-accessible class com/mojang/renderpearl/backend/opengl/GlDevice
+
+transitive-accessible class com/mojang/renderpearl/backend/opengl/GlRenderPass
+
+transitive-accessible class com/mojang/renderpearl/backend/opengl/GlCommandEncoder
+
+transitive-accessible class com/mojang/renderpearl/backend/opengl/GlRenderPipeline
+
+transitive-accessible field com/mojang/renderpearl/frontend/FrontendGpuDevice backend Lcom/mojang/renderpearl/backend/api/GpuDeviceBackend;
+
+transitive-accessible method net/minecraft/client/multiplayer/ClientLevel getSkyFlashTime ()I
+transitive-accessible class com/mojang/renderpearl/backend/opengl/GlTexture
+
+accessible field net/minecraft/client/entity/ClientAvatarState deltaMovementOnPreviousTick Lnet/minecraft/world/phys/Vec3;
+accessible field net/minecraft/client/entity/ClientAvatarState walkDist F
+accessible field net/minecraft/client/entity/ClientAvatarState walkDistO F
+accessible field net/minecraft/client/entity/ClientAvatarState bob F
+accessible field net/minecraft/client/entity/ClientAvatarState bobO F
+accessible field net/minecraft/client/entity/ClientAvatarState xCloak D
+accessible field net/minecraft/client/entity/ClientAvatarState yCloak D
+accessible field net/minecraft/client/entity/ClientAvatarState zCloak D
+accessible field net/minecraft/client/entity/ClientAvatarState xCloakO D
+accessible field net/minecraft/client/entity/ClientAvatarState yCloakO D
+accessible field net/minecraft/client/entity/ClientAvatarState zCloakO D
+accessible field net/minecraft/client/gui/components/Button onPress Lnet/minecraft/client/gui/components/Button$OnPress;
+mutable field net/minecraft/client/gui/components/Button onPress Lnet/minecraft/client/gui/components/Button$OnPress;
+accessible field net/minecraft/client/KeyMapping key Lcom/mojang/blaze3d/platform/InputConstants$Key;
